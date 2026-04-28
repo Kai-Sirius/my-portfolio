@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>次世代DX人材 ポートフォリオ | 電気工事 × AI</title>
+    <style>
+        /* CSS Variables */
+        :root {
+            --navy-blue: #0a192f;
+            --electric-blue: #00e5ff;
+            --dark-blue: #112240;
+            --text-main: #ccd6f6;
+            --text-muted: #8892b0;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+
+        body {
+            background-color: var(--navy-blue);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated SVG Background */
+        .background-svg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        
+        .pulse-line {
+            fill: none;
+            stroke: var(--electric-blue);
+            stroke-width: 2;
+            stroke-dasharray: 10 20;
+            animation: flow 20s linear infinite;
+        }
+
+        @keyframes flow {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            opacity: 0; /* For scroll animation */
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--electric-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--electric-blue);
+            margin: 10px auto 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: #ffffff;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            line-height: 1.4;
+        }
+
+        .hero .highlight {
+            color: var(--electric-blue);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Core Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .skill-box {
+            background-color: var(--dark-blue);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .skill-box:hover {
+            border-color: var(--electric-blue);
+            box-shadow: 0 10px 30px -15px rgba(0, 229, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .skill-box h3 {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-box h3 span {
+            color: var(--electric-blue);
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--electric-blue);
+            font-size: 1.2rem;
+        }
+        
+        .note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* AI Plans Section */
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .plan-card {
+            background: linear-gradient(145deg, var(--dark-blue), #0d1e3a);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 3px solid var(--electric-blue);
+        }
+
+        .plan-card h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .plan-card p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .effect-badge {
+            display: inline-block;
+            background-color: rgba(0, 229, 255, 0.1);
+            color: var(--electric-blue);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        /* Vision Section */
+        .vision-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--dark-blue);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .vision-content p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="background-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path class="pulse-line" d="M0,200 L200,200 L250,150 L300,250 L350,200 L1000,200" />
+        <path class="pulse-line" d="M0,500 L400,500 L450,400 L550,600 L600,500 L1000,500" style="animation-duration: 25s; stroke-dasharray: 15 30;"/>
+        <path class="pulse-line" d="M0,800 L700,800 L750,750 L800,850 L850,800 L1000,800" style="animation-duration: 15s;"/>
+    </svg>
+
+    <div class="container">
+        <section class="hero visible">
+            <h1>現場の最前線から、<br><span class="highlight">AIによる業務効率化</span>まで。<br>次世代の電気工事マネジメント</h1>
+            <p>現場作業を一人で完結できる技術力 × 会社の利益率を上げるDXスキル</p>
+        </section>
+
+        <section id="skills">
+            <h2>コア・スキル</h2>
+            <div class="skills-container">
+                <div class="skill-box">
+                    <h3><span>⚡</span>電気工事スキル</h3>
+                    <ul class="skill-list">
+                        <li><strong>現場管理：</strong> 現場調査、見積作成、材料手配、工程管理、施工準備</li>
+                        <li><strong>施工技術：</strong> 戸建て住宅（新築・リフォーム）、店舗・倉庫・工場内電灯動力配線など</li>
+                        <li><strong>案件管理：</strong> 最初から最後まで一人での完結能力、確実な対人折衝</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h3><span>💻</span>AI・IT活用スキル</h3>
+                    <ul class="skill-list">
+                        <li><strong>業務自動化：</strong> Difyによる独自ワークフローの構築と運用
+                            <span class="note">※Dify：自社専用のAI業務アプリを簡単に作成・運用できるプラットフォーム</span>
+                        </li>
+                        <li><strong>高度なリサーチ：</strong> Antigravity / Opal を用いた法令・技術資料の検索
+                            <span class="note">※Antigravity / Opal：膨大な資料から必要な情報を瞬時に引き出す次世代のAIリサーチツール</span>
+                        </li>
+                        <li><strong>効率化ツール作成：</strong> 見積積算補助や、自動化アプリの作成
+                            <span class="note">※スマホのホーム画面のように、アイコンをタップするだけで直感的に使えるメニュー画面（ランチャー）やガントチャート等を実装</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="proposals">
+            <h2>AIによる具体的な貢献プラン</h2>
+            <div class="plans-container">
+                <div class="plan-card">
+                    <h3>事務作業の自動化</h3>
+                    <p>AIアプリ作成ツール（Dify等）を用い、現場からスマホで入力するだけで日報や報告書を自動生成するシステムを構築。（共有スプレッドシートを代替する専用アプリ等）</p>
+                    <div class="effect-badge">期待効果：事務作業時間を月間約20時間削減</div>
+                </div>
+                <div class="plan-card">
+                    <h3>知識の共有化</h3>
+                    <p>施工マニュアルや過去のトラブル事例を学習させたAIチャットを導入。現場での疑問を即座に自己解決できる環境を整備。</p>
+                    <div class="effect-badge">期待効果：新人教育コスト削減、ミスの防止</div>
+                </div>
+                <div class="plan-card">
+                    <h3>高度なリサーチ体制</h3>
+                    <p>AIリサーチツール（Antigravity / Opal）を活用し、常に最新の基準・法令や機器の仕様書を即時確認できる仕組みを構築し、手戻りを防止。</p>
+                    <div class="effect-badge">期待効果：コンプライアンス強化と品質向上</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vision">
+            <h2>今後の展望</h2>
+            <div class="vision-content">
+                <p>「繰り返しの作業」や「書類作成に時間がかかる」という、電気工事業界共通の課題。</p>
+                <p>私は、現場で培った「職人の技術力」と、最新テクノロジーを活用する「DXスキル」の双方を駆使することで、これらの課題を抜本的に解決できます。</p>
+                <p style="color: var(--electric-blue); font-weight: bold; margin-top: 20px;">
+                    単なる現場の戦力としてだけでなく、組織全体の生産性を向上させ、貴社の利益率アップに直接寄与する人材として尽力いたします。
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section:not(.hero)');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
